@@ -5,11 +5,16 @@ import { loadFoods } from '../lib/data.mjs';
 interface Props {
   title: string;
   description: string;
+  /** 검색 노출이 필요 없는 페이지 (404 등) */
+  noindex?: boolean;
+  /** 개별 데이터 페이지는 article, 목록·안내 페이지는 website */
+  ogType?: 'website' | 'article';
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false, ogType = 'website' } = Astro.props;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isSample = loadFoods().meta.isSample;
+const blockIndex = isSample || noindex;
 ---
 <!doctype html>
 <html lang="ko">
@@ -19,12 +24,22 @@ const isSample = loadFoods().meta.isSample;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2f7d5b" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {isSample && <meta name="robots" content="noindex" />}
+    {blockIndex && <meta name="robots" content="noindex" />}
+    {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+    {SITE.naverVerification && <meta name="naver-site-verification" content={SITE.naverVerification} />}
     {SITE.adsenseClient && (
       <script
         async

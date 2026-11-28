@@ -24,6 +24,7 @@ const commentary = approvedCommentary('food', food.id);
 <Base
   title={`${food.name} 영양성분 (${food.basis} 기준 ${kcal}kcal)`}
   description={`${food.name} ${food.basis}당 열량 ${kcal}kcal, 탄수화물·단백질·지방·나트륨 함량을 정리했습니다.`}
+  ogType="article"
 >
   <h1>{food.name} 영양성분</h1>
   <p class="note">분류: {food.category} · 기준량: {food.basis}</p>

@@ -9,6 +9,8 @@
 #   vars.SITE_URL                  실제 도메인 (예: https://example.co.kr)
 #   vars.PUBLIC_ADSENSE_CLIENT     애드센스 승인 후 (ca-pub-...)
 #   vars.PUBLIC_CONTACT_EMAIL      사이트 문의 메일 (선택)
+#   vars.PUBLIC_GOOGLE_SITE_VERIFICATION  Search Console 소유 확인 값 (선택)
+#   vars.PUBLIC_NAVER_SITE_VERIFICATION   네이버 서치어드바이저 소유 확인 값 (선택)
 name: wellness-site
 
 on:
@@ -41,6 +43,8 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
       PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
       PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+      PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
+      PUBLIC_NAVER_SITE_VERIFICATION: ${{ vars.PUBLIC_NAVER_SITE_VERIFICATION }}
       IS_MAIN_RUN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     steps:
       - uses: actions/checkout@v4

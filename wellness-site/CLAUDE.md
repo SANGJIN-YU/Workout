@@ -46,7 +46,7 @@ npm run review                      # 사람이 해설문 승인
 2. [ ] `npm run fetch:foods -- --inspect` 로 실제 응답 확인 → `scripts/mfds-config.mjs` 의 `FIELD_MAP` 수정 (**필드명은 아직 실제 응답으로 확인 안 됨**)
 3. [ ] `includeItem` 필터 결정: 브랜드 가공식품을 뺄지, 원재료·일반 음식 위주로 할지
 4. [ ] `data/exercises.json` 의 MET 값을 Compendium 출판본과 대조 → `verified: true`
-5. [ ] 도메인 구매, Cloudflare Pages 프로젝트 생성, GitHub Secrets/Variables 설정 (워크플로 상단 주석 참고)
-6. [ ] Google Search Console 등록, sitemap 제출
+5. [ ] 도메인 구매, Cloudflare Pages 프로젝트 생성, GitHub Secrets/Variables 설정 (README "공개 배포 순서" 참고. robots·sitemap·메타 태그·404·헤더는 준비됨)
+6. [ ] Google Search Console·네이버 서치어드바이저 등록 (`PUBLIC_*_SITE_VERIFICATION`), sitemap 제출
 7. [ ] 페이지 50개 이상 + 승인된 해설문이 쌓이면 애드센스 신청
 8. [ ] 건강기능식품 "식약처 인정 기능성" 페이지 유형 추가 검토 (`docs/DESIGN.md` 5장)
