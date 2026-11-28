@@ -42,7 +42,13 @@ for (const e of exercises) {
   if (!e.verified) strict(`${e.id} MET 값 미확인 (verified=false)`);
 }
 
-// 3. 해설문 (승인 여부와 상관없이 전부 검사)
+// 3. 배포 주소: 기본값(example.com)으로 빌드되면 canonical·sitemap·robots 의 주소가 전부 틀린다.
+const siteUrl = process.env.SITE_URL ?? '';
+if (!/^https:\/\/[^/]+/.test(siteUrl) || /example\.(com|co\.kr)/.test(siteUrl)) {
+  strict(`SITE_URL 이 실제 도메인이 아닙니다: "${siteUrl || '(비어 있음)'}"`);
+}
+
+// 4. 해설문 (승인 여부와 상관없이 전부 검사)
 const foodById = new Map(foods.map((f) => [f.id, f]));
 const compareBySlug = new Map(pickComparisons(foods).map((c) => [c.slug, c]));
 for (const c of listCommentary()) {

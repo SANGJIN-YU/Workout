@@ -22,6 +22,7 @@ const fmtDiff = (v: number | null, unit: string) => (v === null ? '–' : `${v >
 <Base
   title={`${a.name} vs ${b.name} 영양성분 비교`}
   description={`${a.name}와(과) ${b.name}의 ${a.basis}당 열량(${a.nutrients.energy_kcal} vs ${b.nutrients.energy_kcal}kcal), 탄수화물, 단백질, 지방, 나트륨을 비교했습니다.`}
+  ogType="article"
 >
   <h1>{a.name} vs {b.name} 영양성분 비교</h1>
   <p class="note">기준량: {a.basis} · 차이는 {b.name} − {a.name}</p>
