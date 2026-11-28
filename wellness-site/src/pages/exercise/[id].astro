@@ -34,6 +34,9 @@ const example = caloriesBurned(exercise.met, 60, 30);
   <section class="card">
     <h2>계산 방법</h2>
     <p>분당 소모 열량 = MET × 3.5 × 체중(kg) ÷ 200. MET은 가만히 앉아 있을 때 대비 운동 강도를 나타내는 값입니다. 실제 소모량은 나이, 체력, 운동 자세에 따라 달라집니다.</p>
+    {exercise.code && (
+      <p>이 페이지의 MET {exercise.met}은 2024 Adult Compendium 활동 코드 {exercise.code} ({exercise.sourceActivity}) 값입니다.</p>
+    )}
   </section>
   <Affiliate group="exercise" />
   <SourceNote source={meta.source} sourceUrl={meta.sourceUrl} />

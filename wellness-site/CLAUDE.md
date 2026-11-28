@@ -45,7 +45,7 @@ npm run review                      # 사람이 해설문 승인
 1. [ ] 공공데이터포털에서 "식품의약품안전처_식품영양성분DB정보" 활용 신청 → `.env` 에 `MFDS_API_KEY`
 2. [ ] `npm run fetch:foods -- --inspect` 로 실제 응답 확인 → `scripts/mfds-config.mjs` 의 `FIELD_MAP` 수정 (**필드명은 아직 실제 응답으로 확인 안 됨**)
 3. [ ] `includeItem` 필터 결정: 브랜드 가공식품을 뺄지, 원재료·일반 음식 위주로 할지
-4. [ ] `data/exercises.json` 의 MET 값을 Compendium 출판본과 대조 → `verified: true`
+4. [x] `data/exercises.json` 의 MET 값을 2024 Adult Compendium 과 대조 → `verified: true` (2026-11-28, 활동 코드는 각 항목 `code`)
 5. [ ] 도메인 구매, Cloudflare Pages 프로젝트 생성, GitHub Secrets/Variables 설정 (워크플로 상단 주석 참고)
 6. [ ] Google Search Console 등록, sitemap 제출
 7. [ ] 페이지 50개 이상 + 승인된 해설문이 쌓이면 애드센스 신청

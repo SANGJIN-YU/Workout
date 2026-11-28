@@ -33,7 +33,9 @@ export function includeItem(item) {
   return Boolean(item[FIELD_MAP.name]);
 }
 
+// 공공데이터포털 메타데이터(dct:rights) 기준 이용허락범위: 제한 없음. 출처는 사이트에 표시한다.
 export const SOURCE = {
-  source: '식품의약품안전처 식품영양성분 데이터베이스',
-  sourceUrl: 'https://various.foodsafetykorea.go.kr/nutrient/',
+  source: '식품의약품안전처 식품영양성분DB정보',
+  sourceUrl: 'https://www.data.go.kr/data/15127578/openapi.do',
+  license: '이용허락범위 제한 없음',
 };
